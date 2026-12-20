@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-proxy-logger"
+version = "0.1.0"
+description = "Log every OpenAI, Anthropic and Gemini API call to a local SQLite file: one process, no signup, redaction before storage, SQL as the dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "NHTanvir" }]
+keywords = ["llm", "observability", "proxy", "sqlite", "openai", "anthropic", "gemini", "logging", "tokens", "cost"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Typing :: Typed"]
+
+[project.scripts]
+llm-proxy-logger = "llm_proxy_logger.cli:main"
+llpl = "llm_proxy_logger.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.4.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_proxy_logger"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = ["E", "F", "I", "UP", "B", "PLW1514"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
